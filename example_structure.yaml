@@ -1,0 +1,101 @@
+# Example YAML structure for Clean Architecture
+# This demonstrates the YAML format for the extension
+
+structure:
+  - folder: authentication
+    children:
+      - folder: data
+        children:
+          - folder: datasources
+            files:
+              - auth_remote_datasource.dart
+              - auth_local_datasource.dart
+          - folder: repositories
+            files:
+              - auth_repository_impl.dart
+          - folder: models
+            files:
+              - user_model.dart
+              - token_model.dart
+      
+      - folder: domain
+        children:
+          - folder: entities
+            files:
+              - user.dart
+              - token.dart
+          - folder: repositories
+            files:
+              - auth_repository.dart
+          - folder: usecases
+            files:
+              - login_usecase.dart
+              - logout_usecase.dart
+              - register_usecase.dart
+      
+      - folder: presentation
+        children:
+          - folder: pages
+            files:
+              - login_page.dart
+              - register_page.dart
+          - folder: widgets
+            files:
+              - auth_form.dart
+              - password_field.dart
+          - folder: bloc
+            children:
+              - folder: auth
+                files:
+                  - auth_bloc.dart
+                  - auth_event.dart
+                  - auth_state.dart
+              - folder: login
+                files:
+                  - login_bloc.dart
+                  - login_event.dart
+                  - login_state.dart
+
+  - folder: profile
+    children:
+      - folder: data
+        children:
+          - folder: datasources
+            files:
+              - profile_remote_datasource.dart
+          - folder: repositories
+            files:
+              - profile_repository_impl.dart
+          - folder: models
+            files:
+              - profile_model.dart
+      
+      - folder: domain
+        children:
+          - folder: entities
+            files:
+              - profile.dart
+          - folder: repositories
+            files:
+              - profile_repository.dart
+          - folder: usecases
+            files:
+              - get_profile_usecase.dart
+              - update_profile_usecase.dart
+      
+      - folder: presentation
+        children:
+          - folder: pages
+            files:
+              - profile_page.dart
+              - edit_profile_page.dart
+          - folder: widgets
+            files:
+              - profile_avatar.dart
+              - profile_info_card.dart
+          - folder: bloc
+            files:
+              - profile_bloc.dart
+              - profile_event.dart
+              - profile_state.dart
+

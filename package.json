@@ -1,0 +1,121 @@
+{
+  "name": "clean-arch-folder-generator",
+  "displayName": "Clean Architecture Folder Generator",
+  "description": "Generate Clean Architecture folder structures easily",
+  "version": "0.0.1",
+  "publisher": "qasimerror404",
+  "author": {
+    "name": "Qasim Error 404"
+  },
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.75.0"
+  },
+  "categories": [
+    "Snippets",
+    "Other"
+  ],
+  "keywords": [
+    "clean-architecture",
+    "folder-generator",
+    "scaffolding",
+    "project-structure",
+    "flutter",
+    "dart",
+    "template",
+    "boilerplate",
+    "architecture",
+    "yaml"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yourusername/clean-arch-folder-generator"
+  },
+  "bugs": {
+    "url": "https://github.com/yourusername/clean-arch-folder-generator/issues"
+  },
+  "homepage": "https://github.com/yourusername/clean-arch-folder-generator#readme",
+  "activationEvents": [
+    "onCommand:clean-arch-folder-generator.generateFromTemplate",
+    "onCommand:clean-arch-folder-generator.generateFromYaml"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "clean-arch-folder-generator.generateFromTemplate",
+        "title": "Generate from Template"
+      },
+      {
+        "command": "clean-arch-folder-generator.generateFromYaml",
+        "title": "Generate from YAML File"
+      }
+    ],
+    "menus": {
+      "explorer/context": [
+        {
+          "submenu": "clean-arch-folder-generator.submenu",
+          "when": "explorerResourceIsFolder",
+          "group": "2_workspace"
+        }
+      ],
+      "clean-arch-folder-generator.submenu": [
+        {
+          "command": "clean-arch-folder-generator.generateFromTemplate",
+          "group": "1_generation"
+        },
+        {
+          "command": "clean-arch-folder-generator.generateFromYaml",
+          "group": "1_generation"
+        }
+      ]
+    },
+    "submenus": [
+      {
+        "id": "clean-arch-folder-generator.submenu",
+        "label": "Generate Clean Architecture Structure"
+      }
+    ],
+    "configuration": {
+      "title": "Clean Architecture Folder Generator",
+      "properties": {
+        "cleanArchFolderGenerator.defaultTemplate": {
+          "type": "string",
+          "default": "feature",
+          "enum": [
+            "feature",
+            "layer",
+            "module"
+          ],
+          "description": "Default template to use when generating structure"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "pretest": "npm run compile && npm run lint",
+    "lint": "eslint src --ext ts",
+    "test": "node ./out/test/runTest.js"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.75.0",
+    "@types/glob": "^8.1.0",
+    "@types/mocha": "^10.0.1",
+    "@types/node": "16.x",
+    "@types/js-yaml": "^4.0.5",
+    "@typescript-eslint/eslint-plugin": "^5.59.1",
+    "@typescript-eslint/parser": "^5.59.1",
+    "@vscode/test-electron": "^2.3.0",
+    "eslint": "^8.39.0",
+    "glob": "^8.1.0",
+    "mocha": "^10.2.0",
+    "typescript": "^5.0.4"
+  },
+  "dependencies": {
+    "js-yaml": "^4.1.0"
+  }
+}
+
